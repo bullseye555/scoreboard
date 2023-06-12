@@ -150,6 +150,20 @@ function createNonViewRows(table) {
     WSControl('ScoreBoard.Settings.Setting(ScoreBoard.Game.DefaultNameFormat)', $('<input type="text" size="25">'))
   );
 
+  var slideshowScaleSelect = $('<label>Slideshow Scaling: </label>').add(
+    WSControl(
+      'ScoreBoard.Settings.Setting(ScoreBoard.Slideshow_Scaling)',
+      $('<select>')
+        .append('<option value="contain">Scale to fit</option>')
+        .append('<option value="cover">Scale to fill</option>')
+        .append('<option value="fill">Stretch</option>')
+    )
+  );
+
+  var slideshowTime = $('<label>Time to rotate Slideshow (in seconds): </label>').add(
+    WSControl('ScoreBoard.Settings.Setting(ScoreBoard.Slideshow_RotateSeconds)', $('<input type="Number" min="0" size="10">'))
+  );
+
   $('<tr>')
     .appendTo(table)
     .append($('<td>').addClass('Header').append($('<span>').text('General Settings')));
@@ -200,6 +214,15 @@ function createNonViewRows(table) {
     .append(teamFileName)
     .next()
     .append(defaultGameNameFormat);
+  $('<tr><td/><td/><td/></tr>')
+    .appendTo(optionsTable)
+    .addClass('ScoreBoardOprtions')
+    .find('td')
+    .first()
+    .next()
+    .append(slideshowScaleSelect)
+    .next()
+    .append(slideshowTime);
 }
 
 function createScoreBoardViewPreviewRows(table, type) {
@@ -219,6 +242,7 @@ function createScoreBoardViewPreviewRows(table, type) {
           .append('<option value="whiteboard">WhiteBoard</option>')
           .append('<option value="image">Image</option>')
           .append('<option value="video">Video</option>')
+          .append('<option value="slideshow">Slideshow</option>')
           .append('<option value="html">Custom Page</option>')
       )
     );
