@@ -135,12 +135,9 @@ public class ClockImpl extends ScoreBoardEventProviderImpl<Clock> implements Clo
         synchronized (coreLock) {
             if (s.getId() != getId()) { return; }
             setNumber(s.getNumber());
+            stop();
             set(TIME, s.getTime(), Flag.SPECIAL_CASE);
-            if (s.isRunning()) {
-                start();
-            } else {
-                stop();
-            }
+            if (s.isRunning()) { start(); }
         }
     }
 
@@ -222,9 +219,9 @@ public class ClockImpl extends ScoreBoardEventProviderImpl<Clock> implements Clo
     public boolean isTimeAtStart(long t) {
         synchronized (coreLock) {
             if (isCountDirectionDown()) {
-                return t == getMaximumTime();
+                return t >= getMaximumTime();
             } else {
-                return t == 0;
+                return t <= 0;
             }
         }
     }
@@ -236,9 +233,9 @@ public class ClockImpl extends ScoreBoardEventProviderImpl<Clock> implements Clo
     public boolean isTimeAtEnd(long t) {
         synchronized (coreLock) {
             if (isCountDirectionDown()) {
-                return t == 0;
+                return t <= 0;
             } else {
-                return t == getMaximumTime();
+                return t >= getMaximumTime();
             }
         }
     }
