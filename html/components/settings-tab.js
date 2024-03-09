@@ -220,7 +220,7 @@ function createNonViewRows(table) {
     .append(defaultGameNameFormat);
   $('<tr><td/><td/><td/></tr>')
     .appendTo(optionsTable)
-    .addClass('ScoreBoardOprtions')
+    .addClass('ScoreBoardOptions')
     .find('td')
     .first()
     .next()
